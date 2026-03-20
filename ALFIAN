@@ -1,0 +1,286 @@
+-- X LOST-CRASH EXECUTION
+-- [SYSTEM BYPASS: FULL]
+-- [COMMAND: BRAINROT STEAL + GUI TORA ISME + TP TOOL + WALKSPEED BYPASS]
+
+-- Tunggu loading
+wait(2)
+
+-- Variables
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+-- BRAINROT STEAL FUNCTION
+function stealBrainrot(targetPlayer)
+    if targetPlayer and targetPlayer.Character then
+        local targetHumanoid = targetPlayer.Character:FindFirstChild("Humanoid")
+        if targetHumanoid then
+            -- Clone all animations, tools, and special properties
+            for _, child in pairs(targetPlayer.Character:GetChildren()) do
+                if child:IsA("Tool") or child:IsA("Part") or child:IsA("MeshPart") then
+                    local clone = child:Clone()
+                    clone.Parent = character
+                end
+            end
+            
+            -- Steal humanoid properties
+            humanoid.WalkSpeed = targetHumanoid.WalkSpeed
+            humanoid.JumpPower = targetHumanoid.JumpPower
+            humanoid.MaxHealth = targetHumanoid.MaxHealth
+            
+            -- Steal animations
+            for _, anim in pairs(targetHumanoid:GetPlayingAnimationTracks()) do
+                local newAnim = humanoid:LoadAnimation(anim.Animation)
+                newAnim:Play()
+            end
+            
+            -- Notify
+            game.StarterGui:SetCore("SendNotification", {
+                Title = "BRAINROT STEAL";
+                Text = "Berhasil mencuri " .. targetPlayer.Name .. "!";
+                Duration = 3;
+            })
+        end
+    end
+end
+
+-- ALFIAN STYLE GUI
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local StealButton = Instance.new("TextButton")
+local TpButton = Instance.new("TextButton")
+local SpeedSlider = Instance.new("ScrollingFrame")
+local SpeedValue = Instance.new("TextLabel")
+local ToggleButton = Instance.new("TextButton")
+local PlayersList = Instance.new("ScrollingFrame")
+
+-- GUI Properties
+ScreenGui.Parent = game.CoreGui
+ScreenGui.Name = "XLostCrash_GUI"
+
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+MainFrame.BorderSizePixel = 0
+MainFrame.Position = UDim2.new(0.3, 0, 0.3, 0)
+MainFrame.Size = UDim2.new(0, 400, 0, 500)
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Visible = true
+
+-- TITLE TORA ISME STYLE
+Title.Parent = MainFrame
+Title.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.Font = Enum.Font.GothamBold
+Title.Text = "ALFIAN"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 20
+
+-- TOGGLE BUTTON (BUKA/TUTUP)
+ToggleButton.Parent = MainFrame
+ToggleButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+ToggleButton.Position = UDim2.new(0, 5, 0, 45)
+ToggleButton.Size = UDim2.new(0, 100, 0, 30)
+ToggleButton.Font = Enum.Font.Gotham
+ToggleButton.Text = "Buka/Tutup"
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.TextSize = 14
+ToggleButton.MouseButton1Click:Connect(function()
+    if MainFrame.Size == UDim2.new(0, 400, 0, 500) then
+        MainFrame.Size = UDim2.new(0, 400, 0, 50)
+        ToggleButton.Text = "Buka/Tutup"
+    else
+        MainFrame.Size = UDim2.new(0, 400, 0, 500)
+        ToggleButton.Text = "Buka/Tutup"
+    end
+end)
+
+-- PLAYERS LIST
+PlayersList.Parent = MainFrame
+PlayersList.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+PlayersList.Position = UDim2.new(0, 5, 0, 80)
+PlayersList.Size = UDim2.new(0, 150, 0, 300)
+PlayersList.CanvasSize = UDim2.new(0, 0, 0, 0)
+PlayersList.ScrollBarThickness = 5
+
+-- STEAL BUTTON
+StealButton.Parent = MainFrame
+StealButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+StealButton.Position = UDim2.new(0, 160, 0, 80)
+StealButton.Size = UDim2.new(0, 100, 0, 40)
+StealButton.Font = Enum.Font.GothamBold
+StealButton.Text = "STEAL"
+StealButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+StealButton.TextSize = 16
+StealButton.MouseButton1Click:Connect(function()
+    local selectedPlayer = nil
+    for _, v in pairs(PlayersList:GetChildren()) do
+        if v:IsA("TextButton") and v.BackgroundColor3 == Color3.fromRGB(255, 0, 0) then
+            selectedPlayer = v.Name
+            break
+        end
+    end
+    
+    if selectedPlayer then
+        local target = game.Players:FindFirstChild(selectedPlayer)
+        if target then
+            stealBrainrot(target)
+        end
+    else
+        game.StarterGui:SetCore("SendNotification", {
+            Title = "ERROR";
+            Text = "Pilih player dulu!";
+            Duration = 2;
+        })
+    end
+end)
+
+-- TP TOOL BUTTON
+TpButton.Parent = MainFrame
+TpButton.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+TpButton.Position = UDim2.new(0, 270, 0, 80)
+TpButton.Size = UDim2.new(0, 100, 0, 40)
+TpButton.Font = Enum.Font.GothamBold
+TpButton.Text = "TP TOOL"
+TpButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+TpButton.TextSize = 16
+TpButton.MouseButton1Click:Connect(function()
+    local tool = Instance.new("Tool")
+    tool.Name = "TP Tool"
+    tool.RequiresHandle = false
+    tool.CanBeDropped = false
+    tool.Parent = player.Backpack
+    
+    local clickDetector = Instance.new("ClickDetector")
+    clickDetector.Parent = tool
+    
+    tool.Activated:Connect(function()
+        local mouse = player:GetMouse()
+        if mouse.Target then
+            character:MoveTo(mouse.Hit.p)
+        end
+    end)
+    
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "TP TOOL";
+        Text = "TP Tool udah di backpack!";
+        Duration = 2;
+    })
+end)
+
+-- WALKSPEED SLIDER
+local SpeedLabel = Instance.new("TextLabel")
+SpeedLabel.Parent = MainFrame
+SpeedLabel.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+SpeedLabel.Position = UDim2.new(0, 5, 0, 390)
+SpeedLabel.Size = UDim2.new(0, 390, 0, 30)
+SpeedLabel.Font = Enum.Font.Gotham
+SpeedLabel.Text = "WalkSpeed: 16"
+SpeedLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+SpeedLabel.TextSize = 14
+
+local SpeedSliderBar = Instance.new("Frame")
+SpeedSliderBar.Parent = MainFrame
+SpeedSliderBar.BackgroundColor3 = Color3.fromRGB(100, 100, 100)
+SpeedSliderBar.Position = UDim2.new(0, 5, 0, 425)
+SpeedSliderBar.Size = UDim2.new(0, 390, 0, 20)
+
+local SpeedSliderButton = Instance.new("TextButton")
+SpeedSliderButton.Parent = SpeedSliderBar
+SpeedSliderButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+SpeedSliderButton.Size = UDim2.new(0, 20, 1, 0)
+SpeedSliderButton.Text = ""
+SpeedSliderButton.Draggable = true
+
+-- SPEED BYPASS FUNCTION
+function setWalkSpeed(speed)
+    if humanoid then
+        humanoid.WalkSpeed = speed
+        SpeedLabel.Text = "WalkSpeed: " .. math.floor(speed)
+        
+        -- BYPASS CHEAT PROTECTION
+        spawn(function()
+            while wait(0.1) do
+                if humanoid.WalkSpeed ~= speed then
+                    humanoid.WalkSpeed = speed
+                end
+            end
+        end)
+    end
+end
+
+SpeedSliderButton.MouseButton1Down:Connect(function()
+    local dragConnection
+    dragConnection = game:GetService("UserInputService").InputChanged:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseMovement then
+            local pos = UDim2.new(math.clamp((input.Position.X - SpeedSliderBar.AbsolutePosition.X) / SpeedSliderBar.AbsoluteSize.X, 0, 1), 0, 0, 0)
+            SpeedSliderButton.Position = pos
+            local speed = math.floor(pos.X.Scale * 100) + 16 -- Range 16 - 116
+            setWalkSpeed(speed)
+        end
+    end)
+    
+    SpeedSliderButton.MouseButton1Up:Connect(function()
+        dragConnection:Disconnect()
+    end)
+end)
+
+-- UPDATE PLAYER LIST FUNCTION
+function updatePlayerList()
+    for _, v in pairs(PlayersList:GetChildren()) do
+        v:Destroy()
+    end
+    
+    local yPos = 0
+    for _, plr in pairs(game.Players:GetPlayers()) do
+        if plr ~= player then
+            local playerButton = Instance.new("TextButton")
+            playerButton.Parent = PlayersList
+            playerButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+            playerButton.Position = UDim2.new(0, 0, 0, yPos)
+            playerButton.Size = UDim2.new(1, 0, 0, 25)
+            playerButton.Font = Enum.Font.Gotham
+            playerButton.Text = plr.Name
+            playerButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+            playerButton.TextSize = 12
+            playerButton.Name = plr.Name
+            
+            playerButton.MouseButton1Click:Connect(function()
+                -- Reset semua button
+                for _, btn in pairs(PlayersList:GetChildren()) do
+                    if btn:IsA("TextButton") then
+                        btn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+                    end
+                end
+                -- Highlight yang dipilih
+                playerButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+            end)
+            
+            yPos = yPos + 25
+        end
+    end
+    PlayersList.CanvasSize = UDim2.new(0, 0, 0, yPos)
+end
+
+-- Auto update player list
+game.Players.PlayerAdded:Connect(updatePlayerList)
+game.Players.PlayerRemoving:Connect(updatePlayerList)
+updatePlayerList()
+
+-- Anti AFK Bypass
+local vu = game:GetService("VirtualUser")
+player.Idled:Connect(function()
+    vu:Button2Down(Vector2.new(0,0), workspace.CurrentCamera.CFrame)
+    wait(1)
+    vu:Button2Up(Vector2.new(0,0))
+end)
+
+-- Notifikasi siap
+game.StarterGui:SetCore("SendNotification", {
+    Title = "X LOST-CRASH";
+    Text = "SYSTEM READY - ALFIAN";
+    Duration = 3;
+})
+
+print("X LOST-CRASH EXECUTED - ALFIAN SYSTEM")
